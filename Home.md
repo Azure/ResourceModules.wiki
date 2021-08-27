@@ -112,6 +112,25 @@ When you submit a pull request, a CLA bot will automatically determine whether y
 This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
 For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
 
+### How to contribute a module?
+
+Modules in the repository are structured via the module's main resource provider (e.g. `Microsoft.Web/serverfarms`) where each section corresponds to its place in the hierarchy. However, for cases that do not fit into this schema we provide the following guidance:
+- **Sub-Resources**<p>
+  Resources like `Microsoft.Sql/servers` have their own module for sub-resources such as `Microsoft.Sql/servers/databases`. In these cases we recommend to concatenate the provider name into for example `Microsoft.Sql/serverDatabases` and contribute the module as such. In the given example we would then have the following folder structure:
+  ```
+  Microsoft.Sql
+  ├─ server [module]
+  └─ serverDatabases [module]
+  ```
+- **Overlapping/Ambigious providers**<p>
+  There may be cases where a folder is already leveraged by a different module with the same provider (e.g. `Microsoft.Web/sites`). In these cases we recommend to add an additional layer into the hierarchy by moving the module that originally populated the conflicting folder into a sub-folder of the same using a meaningful name. The new module can then be positioned on the same level, again with a meaningful name. For example:
+  ```
+  Microsoft.Web
+  ├─ serverfarms [module]
+  └─ sites [the conflicting name - now shared as a parent folder]
+     ├─ webApp [module]
+     └─ functionApp [module]
+  ```
 ## Trademarks
 
 This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow
