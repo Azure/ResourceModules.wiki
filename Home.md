@@ -116,11 +116,11 @@ For more information see the [Code of Conduct FAQ](https://opensource.microsoft.
 
 Modules in the repository are structured via the module's main resource provider (e.g. `Microsoft.Web/serverfarms`) where each section corresponds to its place in the hierarchy. However, for cases that do not fit into this schema we provide the following guidance:
 - **Sub-Resources**<p>
-  Resources like `Microsoft.Sql/servers` may have dedicated modules for sub-resources such as `Microsoft.Sql/servers/databases`. In these cases we recommend to create a subfolder with the 'parent name and an underscore' on the same level as the parent (e.g. `servers_`) and place the sub-resource module inside this folder. In the given example we would have the following folder structure:
+  Resources like `Microsoft.Sql/servers` may have dedicated modules for sub-resources such as `Microsoft.Sql/servers/databases`. In these cases we recommend to create a subfolder with the 'parent folder name and suffix `"Resources"`' on the same level as the parent (e.g. `serversResources`) and place the sub-resource module inside this folder. In the given example we would have the following folder structure:
   ```
   Microsoft.Sql
   ├─ servers [module]
-  └─ servers_
+  └─ serversResources
      └─ databases [module]
   ```
 - **Overlapping/Ambigious providers**<p>
