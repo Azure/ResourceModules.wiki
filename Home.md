@@ -1,3 +1,8 @@
+## FAQ and Known Issues
+
+### What is a Module?
+A module is a reusable building block. A Module encapsulates one or more Azure resources and their respective configurations for reuse in your Azure environment.
+
 ## Getting Started
 
 ### Prerequisites
@@ -6,14 +11,13 @@ To be able to deploy [ARM][AzureResourceManager] templates you should have lates
 
 ### Installation
 
-#### One-liner to install or update Azure CLI on Windows 10
+#### One-liner to install or update Azure CLI
 
 ```PowerShell
+# Windows 10
 iwr https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; start msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'; rm .\AzureCLI.msi
-```
 
-#### One-liner to install or update Azure CLI on Linux
-```bash
+# Linux
 curl -L https://aka.ms/InstallAzureCli | bash
 ```
 
@@ -75,13 +79,6 @@ New-AzResourceGroupDeployment `
   -TemplateUri https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/quickstarts/microsoft.storage/storage-account-create/azuredeploy.json
 ```
 
-## FAQ and Known Issues
-
-Any advise for common problems or issues.
-```bash
-command to run if program contains helper info
-```
-
 ## Reporting Issues and Feedback
 
 ### Issues and Bugs
@@ -95,22 +92,7 @@ If you are taking the time to mention a problem, even a seemingly minor one, it 
 
 If there is a feature you would like to see in here, please file an issue or feature request in the [GitHub Issues][GitHubIssues] page to provide direct feedback.
 
-<!-- ## Contributors
-
-Contributors names and contact info
-
-* [@segraef](<https://twitter.com/segraef>)
-
--->
-
-## Contributing
-
-This project welcomes contributions and suggestions.  Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.opensource.microsoft.com.
-
-When you submit a pull request, a CLA bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (e.g., status check, comment). Simply follow the instructions provided by the bot. You will only need to do this once across all repos using our CLA.
-
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+## Contribution
 
 ### How to contribute a module?
 
