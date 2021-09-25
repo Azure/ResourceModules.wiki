@@ -1,7 +1,7 @@
 ## FAQ and Known Issues
 
-### What is a Module?
-A module is a reusable building block. A Module encapsulates one or more Azure resources and their respective configurations for reuse in your Azure environment.
+### What is a Resource Module?
+A Resource Module is a reusable building block. A Module encapsulates one or more Azure resources and their respective configurations for reuse in your Azure environment.
 
 ## Getting Started
 
