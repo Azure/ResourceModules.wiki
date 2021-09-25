@@ -1,4 +1,4 @@
-## FAQ and Known Issues
+## FAQ
 
 ### What is a Resource Module?
 A Resource Module is a reusable building block. A Module encapsulates one or more Azure resources and their respective configurations for reuse in your Azure environment.
@@ -120,9 +120,9 @@ If we speak from **Modules** in this context we mean the **Services** which get 
 - AzureFirewall
   - VirtualNetwork / AzureFirewallSubnet
 - AzureNetAppFiles
- - VirtualNetwork / NetApp enabled subnet
+  - VirtualNetwork / NetApp enabled subnet
 - AzureSecurityCenter
- - LogAnalyticsWorkspace
+  - LogAnalyticsWorkspace
 - AzureSqlDatabase
   - AzureSqlServer
 - DiskEncryptionSet
