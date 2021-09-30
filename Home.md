@@ -220,17 +220,14 @@ Modules in the repository are structured via the module's main resource provider
   ```
 ### Bicep module authoring guidelines
 
-
-One ResourceModule should deploy one instance per deployment of a parameter file.
-
 Files and folders within the module folder are all in lower case.
 
 ``` bash
     Microsoft.Web
     └─ sites
        ├─ .bicep
-       |  ├─ nested_resource_name1.bicep
-       |  └─ nested_resource_name2.bicep
+       |  ├─ nested_resourceName1.bicep
+       |  └─ nested_resourceName2.bicep
        ├─parameters
        |  └─ parameters.json
        ├─ deploy.bicep
@@ -255,6 +252,8 @@ Within a bicep file, follow the following conventions:
   - The name used as a reference is the singular name of the resource that it deploys, i.e:
     - `resource storageAccount 'Microsoft.Storage/storageAccounts@2019-06-01'`
     - `resource virtualMachine 'Microsoft.Compute/virtualMachines@2020-06-01'`
+  - For child resources, use a shorthand of the resource type declaration, i.e:
+    - `resource serviceBusNamespace_authorizationRules 'AuthorizationRules@2020-06-01'`
 
 - Modules:
   - camel_Snake_Case, i.e `resourceGroup_rbac` ?
