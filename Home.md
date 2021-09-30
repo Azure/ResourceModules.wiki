@@ -218,6 +218,57 @@ Modules in the repository are structured via the module's main resource provider
      ├─ webApp [module]
      └─ functionApp [module]
   ```
+### Bicep module authoring guidelines
+
+
+One ResourceModule should deploy one instance per deployment of a parameter file.
+
+Files and folders within the module folder are all in lower case.
+
+``` bash
+    Microsoft.Web
+    └─ sites
+       ├─ .bicep
+       |  ├─ nested_resource_name1.bicep
+       |  └─ nested_resource_name2.bicep
+       ├─parameters
+       |  └─ parameters.json
+       ├─ deploy.bicep
+       └─ readme.md
+```
+
+Within a bicep file, follow the following conventions:
+
+- Parameters:
+  - camelCase, i.e `resourceGroupName`
+  - Descriptions contain type of requirement:
+    - ´Optional´ - Is not needed at any point. Module contains default values.
+    - ´Required´ - Is required to be provided. Module does not have a default value and will expect input.
+    - ´Generated´ - Should not be used to provide a parameter. Used to generate data used in the deployment that cannot be generated other places in the template. i.e. the utcNow() function.
+    - ´Conditional´ - Optional or required parameter depending on other inputs.
+
+- Variables:
+  - camelCase, i.e `builtInRoleNames`
+
+- Resource:
+  - camelCase, i.e `resourceGroup`
+  - The name used as a reference is the singular name of the resource that it deploys, i.e:
+    - `resource storageAccount 'Microsoft.Storage/storageAccounts@2019-06-01'`
+    - `resource virtualMachine 'Microsoft.Compute/virtualMachines@2020-06-01'`
+
+- Modules:
+  - camel_Snake_Case, i.e `resourceGroup_rbac` ?
+  - All module references go into a child folder on the module called `.bicep`
+  - File name for nested module is structured as follows: `nested_<resourceName>.bicep` i.e:
+    - `nested_rbac.bicep`
+
+- Outputs:
+  - camelCase, i.e `resourceGroupResourceId`
+  - At a minimum, reference the following:
+    - `<resourceReference>Name`, i.e. `resourceGroupName`
+    - `<resourceReference>ResourceId`, i.e. `resourceGroupResourceId`
+
+
 ## Trademarks
 
 This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow
