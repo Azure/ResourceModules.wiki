@@ -242,10 +242,10 @@ Within a bicep file, follow the following conventions:
 - Parameters:
   - camelCase, i.e `resourceGroupName`
   - Descriptions contain type of requirement:
-    - ´Optional´ - Is not needed at any point. Module contains default values.
-    - ´Required´ - Is required to be provided. Module does not have a default value and will expect input.
-    - ´Generated´ - Should not be used to provide a parameter. Used to generate data used in the deployment that cannot be generated other places in the template. i.e. the utcNow() function.
-    - ´Conditional´ - Optional or required parameter depending on other inputs.
+    - `Optional` - Is not needed at any point. Module contains default values.
+    - `Required` - Is required to be provided. Module does not have a default value and will expect input.
+    - `Generated` - Should not be used to provide a parameter. Used to generate data used in the deployment that cannot be generated other places in the template. i.e. the `utcNow()` function.
+    - `Conditional` - Optional or required parameter depending on other inputs.
 
 - Variables:
   - camelCase, i.e `builtInRoleNames`
