@@ -198,6 +198,23 @@ If there is a feature you would like to see in here, please file an issue or fea
 
 ## Contribution
 
+### Setting up yopur environment for contribution
+
+1. Fork and clone the repo.
+  * Set up a upstream, to pull from the Azure/ResourceModule repo (integration check before PR).
+   ``` 
+     git remote add upstream https://github.com/Azure/ResourceModules
+     git fetch upstream
+   ```
+
+2. Set up a secret in your repo for `AZURE_CREDENTIALS` for testing changes with workflows in your own environment. The permissions that the SPN needs differ between modules. Required permissions are in some cases documented in the modules readme. See [Azure/login](https://github.com/Azure/login) for more info about the secret creation.
+
+3. Create a branch in your own repo and do the changes. The PR will be between your working fork/branch and <upstream>/main. For the PR, follow the PR template.
+
+4. Follow the guidelines below for the changes you do when converting/creating a module.
+  * To convert a json template to bicep use `bicep decompile deploy.json --outfile deploy.bicep`
+  * To convert from bicep to json use `bicep build deploy.bicep --outfile deploy.json`
+
 ### How to contribute a module?
 
 Modules in the repository are structured via the module's main resource provider (e.g. `Microsoft.Web/serverfarms`) where each section corresponds to its place in the hierarchy. However, for cases that do not fit into this schema we provide the following guidance:
@@ -222,7 +239,7 @@ Modules in the repository are structured via the module's main resource provider
 
 Files and folders within the module folder are all in lower case.
 
-``` bash
+``` txt
     Microsoft.Web
     └─ sites
        ├─ .bicep
@@ -246,6 +263,7 @@ Within a bicep file, follow the following conventions:
 
 - Variables:
   - camelCase, i.e `builtInRoleNames`
+  - For modules that manage roleAssignments, update the list of roles to only be the applicable roles.
 
 - Resource:
   - camelCase, i.e `resourceGroup`
