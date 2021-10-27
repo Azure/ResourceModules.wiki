@@ -9,7 +9,7 @@
   - [Design](./TestingDesign)
   - [Usage](./TestingUsage)
 - [Pipelines](./Pipelines)
-  - [Design](./PipelineDesign)
+  - [Design](./PipelinesDesign)
   - [Usage](./PipelineUsage)
 - [Contribution Guide](./ContributionGuide)
 - [Known Issues](./KnownIssues)
