@@ -154,7 +154,16 @@ To publish a module by running the script:
          ```PowerShell
         Publish-ModuleToUniversalArtifactsFeed -TemplateFilePath "D:\ResourcesModules\modules\Microsoft.KeyVault\vaults\deploy.bicep" -ModuleVersion "0.4.740" -VstsOrganizationUri 'https://dev.azure.com/fabrikam' -VstsFeedProject 'IaC' -VstsFeedName 'Artifacts'
         ```
-    As the modules to be published are more than one a script that calls the `'Publish-ModuleToUniversalArtifactsFeed'` function for each of the modules can be created.
+    If you need to publish more than one module, you could use the following PowerShell script that calls the `'Publish-ModuleToUniversalArtifactsFeed'` function for each of the modules:
+
+         ```PowerShell
+$modules = Get-ChildItem -Path '<pathToModulesFolder>' -Recurse -Filter 'deploy.bicep'
+
+$modules.FullName | ForEach-Object -Parallel {
+   . '<pathToPublishScript>\Publish-ModuleToPrivateBicepRegistry.ps1'
+   Publish-ModuleToPrivateBicepRegistry -TemplateFilePath $_ -ModuleVersion '<moduleVersion>' -BicepRegistryName '<registryName> -BicepRegistryRgName '<bicepRGName>'
+} -ThrottleLimit 4
+        ```
 
  1. Update your master template in order to use the new version of the published modules.
 
