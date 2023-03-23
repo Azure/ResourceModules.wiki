@@ -124,7 +124,7 @@ To publish a module by running the script:
     If you need to publish more than one module, you could use the following PowerShell script that calls the `'Publish-ModuleToUniversalArtifactsFeed'` function for each of the modules:
 
          ```PowerShell
-         $modules = Get-ChildItem -Path '<pathToModulesFolder>' -Recurse -Filter 'deploy. Bicep'
+         $modules = Get-ChildItem -Path '<pathToModulesFolder>' -Recurse -Filter 'deploy.bicep'
          $modules.FullName | ForEach-Object -Parallel {
             . '<pathToPublishScript>\Publish-ModuleToPrivateBicepRegistry.ps1'
             Publish-ModuleToPrivateBicepRegistry -TemplateFilePath $_ -ModuleVersion '<moduleVersion>' -BicepRegistryName '<registryName>' -BicepRegistryRgName '<bicepRGName>' } -ThrottleLimit 4
